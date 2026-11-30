@@ -8,48 +8,61 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Lexend:wght@300;400;500;600&family=Caveat:wght@600&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261130c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261130d">
 </head>
 <body data-base="../" data-page="domek">
-<div class="demo-bar"><span class="db-long"><b>Wizualizacja strony</b> przygotowana przez Dominik Mendrala Company dla agroturystyki Nad Jeziorem u Bodziów - to nie jest oficjalna strona obiektu. Ceny i wolne terminy są przykładowe, formularze niczego nie wysyłają.</span><span class="db-short"><b>Próbka strony</b> - ceny i terminy przykładowe</span></div>
+<div class="demo-bar"><span class="db-long"><b>Wizualizacja strony</b> przygotowana przez Dominik Mendrala Company dla agroturystyki Nad Jeziorem u Bodziów - to nie jest oficjalna strona obiektu. Ceny i wolne terminy są przykładowe, formularze niczego nie wysyłają.</span><span class="db-short"><b>Próbka strony</b> - to nie jest oficjalna strona obiektu, ceny i terminy przykładowe</span></div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="../" aria-label="Nad Jeziorem u Bodziów - strona główna">
-      <span class="logo-mark"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="12" r="6" fill="#f4b223"/><path d="M3 20c3-2.4 6-2.4 9 0s6 2.4 9 0 4.6-2 6-.8M3 25c3-2.4 6-2.4 9 0s6 2.4 9 0 4.6-2 6-.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="logo-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M2 15c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5-.6M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5-.6"/></svg></span>
       <span class="logo-txt">Nad Jeziorem u Bodziów<small>Agroturystyka · Zbiczno</small></span>
     </a>
-    <ul class="menu"><li><a href="../domek/" class="on" aria-current="page">Domek</a></li><li><a href="../rezerwacja/">Wolne terminy</a></li><li><a href="../cennik/">Cennik</a></li><li><a href="../galeria/">Galeria</a></li><li><a href="../gospodyni/" class="star">Gospodyni śpiewa</a></li><li><a href="../okolica/">Okolica</a></li><li><a href="../pytania/">Pytania</a></li><li><a href="../kontakt/">Kontakt</a></li></ul>
+    <ul class="menu"><li><a href="../domek/" class="on" aria-current="page">Domek</a></li><li><a href="../rezerwacja/" class="only-m">Wolne terminy</a></li><li><a href="../cennik/">Cennik</a></li><li><a href="../galeria/">Galeria</a></li><li><a href="../gospodyni/" class="star">Gospodyni śpiewa</a></li><li><a href="../okolica/">Okolica</a></li><li><a href="../pytania/">Pytania</a></li><li><a href="../kontakt/">Kontakt</a></li></ul>
+    <div class="nav-right"><a class="btn btn-rust" href="../rezerwacja/">Wolne terminy</a></div>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" onclick="const h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><span></span><span></span><span></span></button>
   </div>
 </header>
 <main>
-<section class="page-hero">
-  <div class="wrap">
-    <div><div class="crumbs"><a href="../">Strona główna</a> › Domek</div><h1>Co jest w zielonym domku nad jeziorem?</h1><p>Weranda z fotelami, kuchnia z jadalnią, sypialnia i ogród z leżakami - cały domek tylko dla Ciebie, kilka kroków od jezior Sosno i Łąki.</p></div>
-    <img src="../img/domek-z-hortensjami.jpg" alt="Drewniany domek z werandą i białymi zasłonami" fetchpriority="high" width="1000" height="713">
-  </div>
+<section class="page-hero" style="background-image:url('../img/domek-z-hortensjami.jpg')">
+  <div class="wrap"><div class="crumbs"><a href="../">Start</a> › Domek</div><h1>Co jest w zielonym domku nad jeziorem?</h1><p>Weranda z fotelami, kuchnia z jadalnią, sypialnia i ogród z leżakami - cały domek tylko dla Ciebie, kilka kroków od jezior Sosno i Łąki.</p></div>
+  <div class="photo-credit">zdjęcie z profilu obiektu na Facebooku</div>
 </section>
-<section style="padding-top:56px"><div class="wrap">
-  <div class="cabin">
-    <div class="pics"><img src="../img/domek-nad-jeziorem-zbiczno.jpg" alt="Zielony domek z werandą w ogrodzie" loading="lazy" width="1400" height="752"><img src="../img/kuchnia-w-domku.jpg" alt="Kuchnia z jadalnią w domku" loading="lazy" width="900" height="1125"><img src="../img/sypialnia-w-domku.jpg" alt="Sypialnia z dwoma łóżkami" loading="lazy" width="820" height="1025"></div>
+<section><div class="wrap">
+  <div class="apt-detail">
+    <div class="strip"><div><img src="../img/domek-nad-jeziorem-zbiczno.jpg" alt="Zielony domek z werandą w ogrodzie" fetchpriority="high" width="1400" height="752"></div><div><img src="../img/kuchnia-w-domku.jpg" alt="Kuchnia z jadalnią w domku" loading="lazy" width="900" height="1125"></div><div><img src="../img/sypialnia-w-domku.jpg" alt="Sypialnia z dwoma łóżkami" loading="lazy" width="820" height="1025"></div></div>
     <div>
-      <span class="tag">do 5 osób <span class="ph">(do potwierdzenia)</span></span>
-      <h2 style="margin-top:12px">Zielony domek</h2>
-      <p class="lead">Drewniany domek w zieleni, z oszkloną werandą, na której się je, czyta i odpoczywa przy każdej pogodzie. W środku kuchnia z jadalnią i sypialnia, na zewnątrz ogród z leżakami i miejsce na ognisko.</p>
-      <div class="beds"><b>Łóżka:</b> sypialnia z dwoma łóżkami <span class="ph">(układ łóżek i liczba miejsc - do potwierdzenia)</span></div>
-      <ul class="equip"><li>Weranda z fotelami i stołem</li><li>Kuchnia z jadalnią</li><li>Sypialnia z łóżkami</li><li>Ogród z leżakami</li><li>Miejsce na ognisko i kociołek</li><li>Jeziora Sosno i Łąki tuż obok</li><li>Łazienka, Wi-Fi, parking <span class="ph">(do potwierdzenia)</span></li></ul>
-      <div class="row-btns" style="border:0;padding:0"><div class="price-line">od <b>300 zł</b> / noc</div><a class="btn btn-sun" href="../rezerwacja/">Sprawdź wolne terminy</a></div>
+      <span class="kicker">cały domek · do 5 osób</span>
+      <h2>Zielony domek</h2>
+      <p class="lead" style="font-size:18.5px">Drewniany domek w zieleni, z oszkloną werandą, na której się je, czyta i odpoczywa przy każdej pogodzie. W środku kuchnia z jadalnią i sypialnia, na zewnątrz ogród z leżakami i miejsce na ognisko.</p>
+      <table class="spec">
+      <tr><th>Dla kogo</th><td>do 5 osób <span class="todo">do potwierdzenia</span></td></tr>
+      <tr><th>Sypialnia</th><td>sypialnia z dwoma łóżkami <span class="todo">układ łóżek do potwierdzenia</span></td></tr>
+      <tr><th>Weranda</th><td>oszklona, z fotelami, stołem i białymi zasłonami</td></tr>
+      <tr><th>Kuchnia</th><td>kuchnia z jadalnią</td></tr>
+      <tr><th>Na zewnątrz</th><td>ogród z leżakami, miejsce na ognisko z kociołkiem</td></tr>
+      <tr><th>Jeziora</th><td>Sosno i Łąki - kilka kroków od domku</td></tr>
+    </table>
+      <div class="price-box"><div><span class="muted">od</span> <b>300 zł</b> <span class="muted">/ noc, cena przykładowa</span></div><a class="btn btn-rust" href="../rezerwacja/">Sprawdź wolne dni</a></div>
     </div>
   </div>
-  <h2 style="margin-top:70px">Gdzie spędza się czas poza domkiem?</h2>
-  <p class="lead">Najczęściej na werandzie, w ogrodzie i nad wodą. Każde z tych miejsc widać na zdjęciach z profilu obiektu.</p>
-  <div class="feature-grid">
-    <article class="feature"><img src="../img/jadalnia-na-werandzie.jpg" alt="Stół z krzesłami na werandzie domku" loading="lazy" width="900" height="1125"><div class="b"><h3>Weranda</h3><p>Oszklona weranda z białymi zasłonami, stołem i fotelami - na śniadanie i wieczorne rozmowy.</p></div></article>
-    <article class="feature"><img src="../img/ogrod-z-lezakami.jpg" alt="Leżaki w ogrodzie wśród brzóz" loading="lazy" width="720" height="900"><div class="b"><h3>Ogród z leżakami</h3><p>Trawnik, brzozy i leżaki - dzieci mają gdzie biegać, dorośli gdzie odpocząć.</p></div></article>
-    <article class="feature"><img src="../img/ognisko-kociolek.jpg" alt="Kociołek na ognisku" loading="lazy" width="960" height="720"><div class="b"><h3>Ognisko i kociołek</h3><p>Miejsce na ognisko z kociołkiem - na gulasz, placki i kiełbaski.</p></div></article>
+  <div style="margin-top:60px">
+    <h2>Co jest w domku?</h2>
+    <ul class="equip"><li>Oszklona weranda z fotelami i stołem</li><li>Kuchnia z jadalnią</li><li>Sypialnia z łóżkami</li><li>Ogród z leżakami</li><li>Miejsce na ognisko i kociołek</li><li>Jeziora Sosno i Łąki tuż obok</li><li>Las Brodnickiego Parku Krajobrazowego za domkiem</li><li>Łazienka, Wi-Fi, parking, pościel <span class="todo">do potwierdzenia</span></li></ul>
+    <p class="note">Opis według zdjęć i opisu na profilu obiektu. Punkty oznaczone „do potwierdzenia” uzupełnimy z gospodarzami.</p>
   </div>
-  <div class="cta-band"><div><h3>Ile kosztuje pobyt?</h3><p>Cena dotyczy całego domku i zależy od terminu. Kalendarz sam liczy cenę za cały pobyt.</p></div><a class="btn btn-sun" href="../cennik/">Zobacz cennik</a></div>
+  <h2 style="margin-top:60px">Gdzie spędza się czas poza domkiem?</h2>
+  <p class="lead">Najczęściej na werandzie, w ogrodzie i nad wodą. Każde z tych miejsc widać na zdjęciach z profilu obiektu.</p>
+  <div class="attr-grid">
+    <article class="attr"><figure><img src="../img/jadalnia-na-werandzie.jpg" alt="Stół z krzesłami na werandzie domku" loading="lazy" width="900" height="1125"><figcaption>zdjęcie z profilu obiektu na Facebooku</figcaption></figure>
+    <div class="attr-body"><h3>Weranda</h3><p>Oszklona weranda z białymi zasłonami, stołem i fotelami - na śniadanie i wieczorne rozmowy.</p></div></article>
+    <article class="attr"><figure><img src="../img/ogrod-z-lezakami.jpg" alt="Leżaki w ogrodzie wśród brzóz" loading="lazy" width="720" height="900"><figcaption>zdjęcie z profilu obiektu na Facebooku</figcaption></figure>
+    <div class="attr-body"><h3>Ogród z leżakami</h3><p>Trawnik, brzozy i leżaki - dzieci mają gdzie biegać, dorośli gdzie odpocząć.</p></div></article>
+    <article class="attr"><figure><img src="../img/pomost-na-jeziorze.jpg" alt="Drewniany pomost na jeziorze" loading="lazy" width="1107" height="830"><figcaption>zdjęcie z profilu obiektu na Facebooku</figcaption></figure>
+    <div class="attr-body"><h3>Pomost i jezioro</h3><p>Jeziora Sosno i Łąki są kilka kroków od domku - na ryby, kąpiel i spacer brzegiem.</p></div></article>
+  </div>
+  <div class="price-box" style="margin-top:40px"><div><b style="font-size:28px">Ile kosztuje pobyt?</b><br><span class="muted">Cena dotyczy całego domku i zależy od terminu. Kalendarz sam liczy cenę za cały pobyt.</span></div><a class="btn btn-rust" href="../cennik/">Zobacz cennik</a></div>
 </div></section>
 </main>
 <footer>
@@ -57,22 +70,21 @@
     <div class="foot">
       <div>
         <h4>Nad Jeziorem u Bodziów</h4>
-        <p>Agroturystyka w Zbicznie, w otulinie Brodnickiego Parku Krajobrazowego, przy jeziorach Sosno i Łąki.<br>Zbiczno 36A, 87-305 Zbiczno<br>tel. <a href="tel:+48501502740">501 502 740</a></p>
+        <p>Zbiczno 36A, 87-305 Zbiczno<br>Zielony domek przy jeziorach Sosno i Łąki, w otulinie Brodnickiego Parku Krajobrazowego<br>tel. <a href="tel:+48501502740">501 502 740</a> · <a href="https://www.facebook.com/ubodziow/" rel="noopener" target="_blank">Facebook</a></p>
       </div>
       <div>
         <h4>Na stronie</h4>
-        <p><a href="../domek/">Domek</a><br><a href="../rezerwacja/">Wolne terminy</a><br><a href="../cennik/">Cennik</a><br><a href="../galeria/">Galeria</a><br><a href="../gospodyni/">Gospodyni śpiewa</a><br><a href="../okolica/">Okolica</a></p>
+        <p><a href="../domek/">Domek</a><br><a href="../rezerwacja/">Wolne terminy</a><br><a href="../cennik/">Cennik</a><br><a href="../galeria/">Galeria</a><br><a href="../gospodyni/">Gospodyni śpiewa</a></p>
       </div>
       <div>
         <h4>Informacje</h4>
-        <p><a href="../pytania/">Zasady pobytu</a><br><a href="../kontakt/">Kontakt i dojazd</a><br><a href="#">Regulamin</a><br><a href="#">Polityka prywatności</a><br><a href="https://www.facebook.com/ubodziow/" rel="noopener" target="_blank">Facebook</a></p>
+        <p><a href="../okolica/">Okolica i atrakcje</a><br><a href="../pytania/">Pytania i zasady pobytu</a><br><a href="../kontakt/">Kontakt i dojazd</a><br><a href="#">Regulamin</a><br><a href="#">Polityka prywatności</a></p>
       </div>
     </div>
-    <div class="copy"><span>© 2027 Nad Jeziorem u Bodziów · zdjęcia domku: profil obiektu, zdjęcia okolicy: Wikimedia Commons (autorzy przy zdjęciach)</span><span>Strona: <a href="https://dmcompany.com.pl">Dominik Mendrala Company</a></span></div>
+    <div class="copy"><span>© 2027 Nad Jeziorem u Bodziów, Zbiczno · zdjęcia domku: profil obiektu, zdjęcia okolicy: Wikimedia Commons</span><span>Strona: <a href="https://dmcompany.com.pl">Dominik Mendrala Company</a></span></div>
   </div>
 </footer>
-<a class="btn btn-sun mobile-cta" href="../rezerwacja/">Sprawdź wolne terminy</a>
-
-<script src="../assets/app.js?v=20261130c"></script>
+<a class="btn btn-rust mobile-cta" href="../rezerwacja/">Sprawdź wolne terminy</a>
+<script src="../assets/app.js?v=20261130d"></script>
 </body>
 </html>

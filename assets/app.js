@@ -1,108 +1,93 @@
-/* Wizualizacja - Nad Jeziorem u Bodziów, Zbiczno (próbka). Ceny, sezon i zajęte terminy przykładowe, formularze niczego nie wysyłają. */
+/* Wizualizacja - Nad Jeziorem u Bodziów, Zbiczno. Ceny, sezon i zajęte terminy są przykładowe, formularze niczego nie wysyłają. */
 const B = document.body.dataset.base || '';
 const PAGE = document.body.dataset.page || '';
 const $ = id => document.getElementById(id);
-const IMG = name => `${B}img/${name}.jpg`;
+const UNITS = window.UNITS || [];
 
-/* Zielony domek (opis z profilu obiektu). Liczba miejsc i cena przykładowe - do potwierdzenia z właścicielami. */
-const CABINS = [
-  {id:'a', name:'Zielony domek', tab:'Zielony domek', sub:'drewniany domek z werandą, przy jeziorach Sosno i Łąki', max:5, price:300, img:'domek-nad-jeziorem-zbiczno',
-   feat:['Weranda z widokiem na ogród','Kuchnia i jadalnia','Ognisko i kociołek przy domku']},
-];
-
-/* Zajęte noce - przykładowe [przyjazd, wyjazd) */
+/* Zajęte noce - przykładowe [przyjazd, wyjazd) (na prawdziwej stronie z kalendarza iCal portali rezerwacyjnych) */
 const BUSY = {
-  a:[['2027-04-30','2027-05-03'],['2027-05-27','2027-05-30'],['2027-06-18','2027-06-27'],['2027-07-03','2027-07-10'],['2027-07-24','2027-08-07'],['2027-08-14','2027-08-21'],['2027-09-10','2027-09-12'],['2027-10-08','2027-10-10']],
+  domek: [['2027-04-30','2027-05-03'],['2027-05-27','2027-05-30'],['2027-06-18','2027-06-27'],['2027-07-03','2027-07-10'],['2027-07-24','2027-08-07'],['2027-08-14','2027-08-21'],['2027-09-10','2027-09-12'],['2027-10-08','2027-10-10']],
 };
-const SEASON_FROM = new Date(2027,3,1), SEASON_TO = new Date(2027,9,31); // sezon przykładowy: 1 kwietnia - 31 października 2027
-const MIN_M = 2027*12+3, MAX_M = 2027*12+8; // lewy miesiąc kalendarza: kwiecień - wrzesień 2027
+const FROM = new Date(2027,3,1), TO = new Date(2027,9,31), MIN_NIGHTS = 2;   // sezon przykładowy: kwiecień - październik 2027
 const MONTHS = ['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','sierpień','wrzesień','październik','listopad','grudzień'];
 const MONTHS_GEN = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
 
 const d0 = s => { const [y,m,d] = String(s).split('-').map(Number); return new Date(y,m-1,d); };
 const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
-const nightsBetween = (a,b) => Math.round((b-a)/864e5);
+const nights = (a,b) => Math.round((b-a)/864e5);
 const fmt = d => `${d.getDate()} ${MONTHS_GEN[d.getMonth()]} ${d.getFullYear()}`;
 const zl = n => n.toLocaleString('pl-PL') + ' zł';
 const nTxt = n => n === 1 ? 'noc' : ([2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100) ? 'noce' : 'nocy');
 const osTxt = g => g === 1 ? 'osoba' : (g < 5 ? 'osoby' : 'osób');
 const valid = d => d instanceof Date && !isNaN(d);
+const unit = id => UNITS.find(u => u.id === id);
+const busyNight = (id, d) => BUSY[id].some(([a,b]) => d >= d0(a) && d < d0(b));
+const inRange = d => d >= FROM && d <= TO;
+function free(id, a, b){ for(let d = new Date(a); d < b; d = addDays(d,1)){ if(!inRange(d) || busyNight(id,d)) return false; } return true; }
 
-/* Cennik przykładowy: piątek i sobota +50 zł, lipiec-sierpień +60 zł, majówka i Boże Ciało = cena + 100 zł */
+/* Cennik przykładowy: piątek i sobota +50 zł, lipiec-sierpień +60 zł, majówka i Boże Ciało = cena + 100 zł (to samo w tools/build.mjs) */
 const isHoliday = d => { const m = d.getMonth(), x = d.getDate(); return (m===3 && x===30) || (m===4 && x<=2) || (m===4 && x>=27 && x<=29); };
-const nightPrice = (cab, d) => {
-  const base = CABINS.find(c => c.id===cab).price;
-  if(isHoliday(d)) return base + 100;
-  return base + ([5,6].includes(d.getDay()) ? 50 : 0) + ([6,7].includes(d.getMonth()) ? 60 : 0);
-};
-const stayPrice = (cab, a, b) => { let s = 0; for(let d = new Date(a); d < b; d = addDays(d,1)) s += nightPrice(cab,d); return s; };
-
-const isBusyNight = (cab, d) => BUSY[cab].some(([a,b]) => d >= d0(a) && d < d0(b));
-const inSeason = d => d >= SEASON_FROM && d <= SEASON_TO;
-function rangeFree(cab, a, b){
-  for(let d = new Date(a); d < b; d = addDays(d,1)){ if(!inSeason(d) || isBusyNight(cab,d)) return false; }
-  return true;
-}
-/* najbliższy wolny termin tej samej długości (dla wyników wyszukiwania) */
-function nearestFree(cab, a, n){
-  for(let s = 1; s < 60; s++){
-    for(const dir of [1,-1]){
-      const x = addDays(a, dir*s), y = addDays(x, n);
-      if(rangeFree(cab, x, y)) return [x, y];
-    }
-  }
+const nightPrice = (id, d) => { const base = unit(id).price; if(isHoliday(d)) return base + 100; return base + ([5,6].includes(d.getDay()) ? 50 : 0) + ([6,7].includes(d.getMonth()) ? 60 : 0); };
+const stayPrice = (id, a, b) => { let s = 0; for(let d = new Date(a); d < b; d = addDays(d,1)) s += nightPrice(id,d); return s; };
+/* najbliższy wolny termin tej samej długości */
+function nearestFree(id, a, n){
+  for(let s = 1; s < 60; s++) for(const dir of [1,-1]){ const x = addDays(a, dir*s), y = addDays(x, n); if(free(id, x, y)) return [x, y]; }
   return null;
 }
 
-let cabin = 'a', viewM = 2027*12+4, selIn = null, selOut = null;
+let cur = 'domek', mIdx = 0, selIn = null, selOut = null;   // mIdx = numer miesiąca od kwietnia 2027
+const monthOf = i => { const d = new Date(2027, 3 + i, 1); return [d.getFullYear(), d.getMonth()]; };
+const idxOf = d => (d.getFullYear() - 2027) * 12 + d.getMonth() - 3;
+const clampM = i => Math.min(Math.max(i,0),5);
 
 /* ===== wyniki wyszukiwania ===== */
 function renderResults(a, b, g){
   const box = $('results'); if(!box) return;
-  const n = nightsBetween(a,b);
+  const n = nights(a,b);
   $('resultsHead').textContent = `${fmt(a)} - ${fmt(b)} · ${n} ${nTxt(n)} · ${g} ${osTxt(g)}`;
-  box.innerHTML = CABINS.map(c => {
-    const fits = g <= c.max, free = rangeFree(c.id,a,b), ok = fits && free, tot = ok ? stayPrice(c.id,a,b) : 0;
-    const alt = !ok && fits ? nearestFree(c.id, a, n) : null;
+  box.innerHTML = UNITS.map(u => {
+    const fits = g <= u.max, ok = fits && free(u.id,a,b) && n >= MIN_NIGHTS, tot = ok ? stayPrice(u.id,a,b) : 0;
+    const why = !fits ? `Za mało miejsc (do ${u.max} os.)` : (n < MIN_NIGHTS ? `Minimum ${MIN_NIGHTS} noce` : 'Zajęty w tym terminie');
+    const alt = !ok && fits && n >= MIN_NIGHTS ? nearestFree(u.id, a, n) : null;
     const side = ok
-      ? `<span class="avail free">Wolny w tym terminie</span><div class="total">${zl(tot)}</div><small>za ${n} ${nTxt(n)}, średnio ${zl(Math.round(tot/n))} / noc</small><button class="btn btn-sun" type="button" data-pick="${c.id}">Wybierz i zarezerwuj</button>`
-      : `<span class="avail taken">${fits ? 'Zajęty w tym terminie' : `Za mało miejsc (do ${c.max} os.)`}</span>${alt ? `<span class="alt-days">Najbliżej wolne: ${fmt(alt[0])} - ${fmt(alt[1])}</span><button class="btn btn-sun" type="button" data-alt="${key(alt[0])}|${key(alt[1])}">Pokaż ten termin</button>` : ''}<button class="btn btn-line" type="button" data-cal="${c.id}">Pokaż wolne dni</button>`;
+      ? `<span class="avail free">Wolny w tym terminie</span><div class="price"><b>${zl(tot)}</b><br>za ${n} ${nTxt(n)}, średnio ${zl(Math.round(tot/n))} / noc</div><button class="btn btn-rust" type="button" data-pick="${u.id}">Wybieram</button>`
+      : `<span class="avail taken">${why}</span>${alt ? `<span class="alt-days">Najbliżej wolne: ${fmt(alt[0])} - ${fmt(alt[1])}</span><button class="btn btn-rust" type="button" data-alt="${key(alt[0])}|${key(alt[1])}|${g}">Pokaż ten termin</button>` : ''}<button class="btn btn-line" type="button" data-cal="${u.id}">Pokaż wolne dni</button>`;
     return `<article class="result ${ok ? '' : 'taken'}">
-      <img src="${IMG(c.img)}" alt="${c.name} nad jeziorem w Zbicznie" loading="lazy" width="520" height="390">
-      <div class="r-body"><span class="tag">do ${c.max} ${osTxt(c.max)}</span><h3>${c.name}</h3><div class="muted">${c.sub}</div><ul>${c.feat.map(f => `<li>${f}</li>`).join('')}</ul></div>
+      <div class="rp">${u.pic}</div>
+      <div><span class="kicker">${u.kicker}</span><h3>${u.name}</h3><ul>${u.feat.map(f => `<li>${f}</li>`).join('')}</ul></div>
       <div class="r-side">${side}</div></article>`;
   }).join('');
-  box.querySelectorAll('[data-pick]').forEach(btn => btn.onclick = () => {
-    cabin = btn.dataset.pick; selIn = a; selOut = b; showMonth(a); renderCal(); $('kalendarz').scrollIntoView({behavior:'smooth'});
-  });
+  box.querySelectorAll('[data-pick]').forEach(btn => btn.onclick = () => { cur = btn.dataset.pick; selIn = a; selOut = b; mIdx = clampM(idxOf(a)); renderTabs(); renderCal(); $('kalendarz').scrollIntoView({behavior:'smooth'}); });
+  box.querySelectorAll('[data-cal]').forEach(btn => btn.onclick = () => { cur = btn.dataset.cal; selIn = null; selOut = null; renderTabs(); renderCal(); $('kalendarz').scrollIntoView({behavior:'smooth'}); });
   box.querySelectorAll('[data-alt]').forEach(btn => btn.onclick = () => {
-    const [x,y] = btn.dataset.alt.split('|').map(d0);
-    $('sIn').value = key(x); $('sOut').value = key(y);
-    history.replaceState(null, '', `?in=${key(x)}&out=${key(y)}&g=${g}`);
-    renderResults(x,y,g); selIn = x; selOut = y; showMonth(x); renderCal();
-  });
-  box.querySelectorAll('[data-cal]').forEach(btn => btn.onclick = () => {
-    cabin = btn.dataset.cal; selIn = null; selOut = null; renderCal(); $('kalendarz').scrollIntoView({behavior:'smooth'});
+    const [x, y, gg] = btn.dataset.alt.split('|');
+    const na = d0(x), nb = d0(y);
+    $('sIn').value = x; $('sOut').value = y;
+    history.replaceState(null, '', `?in=${x}&out=${y}&g=${gg}`);
+    renderResults(na, nb, +gg);
+    cur = UNITS[0].id; selIn = na; selOut = nb; mIdx = clampM(idxOf(na)); renderTabs(); renderCal();
   });
 }
-function showMonth(d){ viewM = Math.min(Math.max(d.getFullYear()*12 + d.getMonth(), MIN_M), MAX_M); }
 
 /* ===== kalendarz ===== */
-function monthHTML(idx){
-  const y = Math.floor(idx/12), m = idx%12;
+function renderTabs(){
+  const t = $('tabs'); if(!t) return;
+  t.innerHTML = UNITS.map(u => `<button type="button" class="tab ${u.id===cur?'on':''}" data-tab="${u.id}">${u.tab}</button>`).join('');
+  t.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { cur = b.dataset.tab; if(selIn && selOut && !free(cur,selIn,selOut)) selOut = null; renderTabs(); renderCal(); });
+}
+function monthHTML(y,m){
   const first = new Date(y,m,1), days = new Date(y,m+1,0).getDate(), offset = (first.getDay()+6)%7;
-  const base = CABINS.find(c => c.id===cabin).price;
   let h = `<div class="month"><h4>${MONTHS[m]} ${y}</h4><div class="grid">`;
   ['pn','wt','śr','cz','pt','so','nd'].forEach(x => h += `<div class="dow">${x}</div>`);
   for(let i=0;i<offset;i++) h += `<div class="day empty"></div>`;
   for(let d=1; d<=days; d++){
     const dt = new Date(y,m,d);
     let cls = 'day', dis = false, lab = '';
-    const canBeCheckout = (selIn && !selOut && dt > selIn && rangeFree(cabin, selIn, dt)) || (selOut && key(dt)===key(selOut));
-    if(!inSeason(dt)){ cls += ' off'; dis = !canBeCheckout; }
-    else if(isBusyNight(cabin,dt) && !canBeCheckout){ cls += ' busy'; dis = true; }
-    else { const p = nightPrice(cabin,dt); lab = `<small>${p}</small>`; if(p > base) cls += ' hot'; }
+    const canOut = selIn && !selOut && dt > selIn && free(cur, selIn, dt);
+    if(!inRange(dt)){ cls += ' off'; dis = true; }
+    else if(busyNight(cur,dt) && !canOut){ cls += ' busy'; dis = true; }
+    else if(key(dt) !== key(TO)){ lab = `<small>${nightPrice(cur,dt)}</small>`; }
     if(selIn && key(dt)===key(selIn)) cls += ' start';
     if(selOut && key(dt)===key(selOut)) cls += ' end';
     if(selIn && selOut && dt > selIn && dt < selOut) cls += ' in-range';
@@ -112,106 +97,104 @@ function monthHTML(idx){
 }
 function renderCal(){
   if(!$('months')) return;
-  $('months').innerHTML = monthHTML(viewM) + monthHTML(viewM+1);
-  $('prev').disabled = viewM <= MIN_M;
-  $('next').disabled = viewM >= MAX_M;
+  const [y1,m1] = monthOf(mIdx), [y2,m2] = monthOf(mIdx+1);
+  $('months').innerHTML = monthHTML(y1,m1) + monthHTML(y2,m2);
+  $('calTitle').textContent = `${MONTHS[m1]} ${y1}`;
+  $('prev').disabled = mIdx <= 0; $('next').disabled = mIdx >= 5;
   document.querySelectorAll('#months .day[data-d]').forEach(b => b.addEventListener('click', () => clickDay(d0(b.dataset.d))));
   renderSummary();
 }
 function clickDay(d){
-  if(!selIn || selOut || d <= selIn){ if(inSeason(d) && !isBusyNight(cabin,d)){ selIn = d; selOut = null; } }
-  else if(rangeFree(cabin, selIn, d)){ selOut = d; }
-  else if(inSeason(d) && !isBusyNight(cabin,d)){ selIn = d; selOut = null; }
+  if(!selIn || selOut || d <= selIn){ selIn = d; selOut = null; }
+  else if(free(cur, selIn, d)){ selOut = d; }
+  else { selIn = d; selOut = null; }
   renderCal();
 }
 function renderSummary(){
-  const c = CABINS.find(x => x.id===cabin);
-  $('sumCabin').textContent = `${c.name} (do ${c.max} os.)`;
-  $('sumIn').textContent = selIn ? fmt(selIn) : 'kliknij dzień w kalendarzu';
+  const u = unit(cur);
+  $('sumUnit').textContent = `${u.name} (do ${u.max} os.)`;
+  $('sumIn').textContent = selIn ? fmt(selIn) : 'wybierz w kalendarzu';
   $('sumOut').textContent = selOut ? fmt(selOut) : (selIn ? 'kliknij dzień wyjazdu' : '-');
-  const n = selIn && selOut ? nightsBetween(selIn, selOut) : 0;
+  const n = selIn && selOut ? nights(selIn, selOut) : 0;
   $('sumNights').textContent = n ? `${n} ${nTxt(n)}` : '-';
-  $('sumTotal').textContent = n ? zl(stayPrice(cabin, selIn, selOut)) : '-';
-  $('bookBtn').disabled = !n;
+  $('sumTotal').textContent = n ? zl(stayPrice(cur, selIn, selOut)) : '-';
+  const ok = n >= MIN_NIGHTS;
+  $('bookBtn').disabled = !ok;
+  $('sumHint').textContent = n && !ok ? `Minimalny pobyt: ${MIN_NIGHTS} noce.` : '';
 }
-function wireCal(){
-  $('prev').onclick = () => { viewM--; renderCal(); };
-  $('next').onclick = () => { viewM++; renderCal(); };
-}
-
-/* wyszukiwarka na stronie głównej - przenosi do Wolnych terminów z parametrami (zwykły formularz GET) */
-
-/* kalendarz na stronie głównej */
-if($('months') && !$('results')){ renderCal(); wireCal(); }
 
 if(PAGE === 'rezerwacja'){
   const P = new URLSearchParams(location.search);
-  const DEF_IN = '2027-07-12', DEF_OUT = '2027-07-17';
-  let a = d0(P.get('in') || DEF_IN), b = d0(P.get('out') || DEF_OUT), g = +(P.get('g') || 4);
-  if(!valid(a) || !valid(b) || !(b > a) || !inSeason(a) || !inSeason(addDays(b,-1))){ a = d0(DEF_IN); b = d0(DEF_OUT); }
+  let a = d0(P.get('in') || '2027-07-12'), b = d0(P.get('out') || '2027-07-17'), g = +(P.get('g') || 4);
+  if(!valid(a) || !valid(b) || !(b > a) || !inRange(a)){ a = d0('2027-07-12'); b = d0('2027-07-17'); }
   if(!(g >= 1 && g <= 6)) g = 4;
   $('sIn').value = key(a); $('sOut').value = key(b); $('sGuests').value = String(g);
   renderResults(a,b,g);
-  if(rangeFree(cabin,a,b) && g <= CABINS[0].max){ selIn = a; selOut = b; }
-  showMonth(a); renderCal(); wireCal();
+  const f = UNITS.find(u => free(u.id,a,b) && g <= u.max);
+  if(f){ cur = f.id; selIn = a; selOut = b; }
+  mIdx = clampM(idxOf(a)); renderTabs(); renderCal();
+  $('prev').onclick = () => { mIdx--; renderCal(); };
+  $('next').onclick = () => { mIdx++; renderCal(); };
   $('searchForm').addEventListener('submit', e => {
     e.preventDefault();
     const na = d0($('sIn').value), nb = d0($('sOut').value), ng = +$('sGuests').value;
     if(!valid(na) || !valid(nb) || !(nb > na)){ alert('Data wyjazdu musi być po dacie przyjazdu.'); return; }
-    if(!inSeason(na) || !inSeason(addDays(nb,-1))){ alert('W próbce kalendarz obejmuje sezon od 1 kwietnia do 31 października 2027.'); return; }
+    if(!inRange(na) || !inRange(addDays(nb,-1))){ alert('W próbce kalendarz obejmuje sezon: kwiecień - październik 2027.'); return; }
     history.replaceState(null, '', `?in=${key(na)}&out=${key(nb)}&g=${ng}`);
     renderResults(na,nb,ng);
-    if(rangeFree(cabin,na,nb) && ng <= CABINS[0].max){ selIn = na; selOut = nb; } else { selIn = null; selOut = null; }
-    showMonth(na); renderCal();
+    const f2 = UNITS.find(u => free(u.id,na,nb) && ng <= u.max);
+    if(f2){ cur = f2.id; selIn = na; selOut = nb; } else { selIn = null; selOut = null; }
+    mIdx = clampM(idxOf(na)); renderTabs(); renderCal();
     $('resultsHead').scrollIntoView({behavior:'smooth'});
   });
-}
-
-/* okno rezerwacji (strona główna i Wolne terminy) */
-if($('modal')){
   const modal = $('modal');
   $('bookBtn').onclick = () => {
-    const c = CABINS.find(x => x.id===cabin), n = nightsBetween(selIn,selOut);
-    $('mSummary').innerHTML = `<b>${c.name}</b> (do ${c.max} os.)<br>${fmt(selIn)} - ${fmt(selOut)} · ${n} ${nTxt(n)}<br>Razem: <b>${zl(stayPrice(cabin,selIn,selOut))}</b>`;
+    const u = unit(cur), n = nights(selIn,selOut);
+    $('mSummary').innerHTML = `<b>${u.name}</b> (do ${u.max} os.)<br>${fmt(selIn)} - ${fmt(selOut)} · ${n} ${nTxt(n)}<br>Razem: <b>${zl(stayPrice(cur,selIn,selOut))}</b>`;
     $('mForm').style.display = ''; $('mOk').style.display = 'none';
     modal.classList.add('on');
   };
   $('mClose').onclick = () => modal.classList.remove('on');
   modal.addEventListener('click', e => { if(e.target === modal) modal.classList.remove('on'); });
   document.addEventListener('keydown', e => { if(e.key === 'Escape') modal.classList.remove('on'); });
-  $('bookForm').addEventListener('submit', e => {
-    e.preventDefault(); // wizualizacja - nic nie jest wysyłane
-    $('mForm').style.display = 'none'; $('mOk').style.display = 'block';
+  $('bookForm').addEventListener('submit', e => { e.preventDefault(); $('mForm').style.display = 'none'; $('mOk').style.display = 'block'; });
+}
+
+/* ===== formularz na stronie głównej - przejście do terminów ===== */
+const quick = $('quickSearch');
+if(quick){
+  quick.addEventListener('submit', e => {
+    const na = d0(quick.in.value), nb = d0(quick.out.value);
+    if(!valid(na) || !valid(nb) || !(nb > na)){ e.preventDefault(); alert('Data wyjazdu musi być po dacie przyjazdu.'); }
   });
 }
 
 /* ===== galeria z filtrami i powiększeniem ===== */
 const gal = $('gallery');
 if(gal){
-  const items = [...gal.querySelectorAll('button')];
-  const visible = () => items.filter(b => !b.classList.contains('hide'));
-  const lb = $('lb'), lbImg = $('lbImg'); let lbI = 0;
-  const show = i => { const v = visible(); lbI = (i + v.length) % v.length; const im = v[lbI].querySelector('img'); lbImg.src = im.src; lbImg.alt = im.alt; lb.classList.add('on'); };
-  items.forEach(b => b.onclick = () => show(visible().indexOf(b)));
-  $('lbPrev').onclick = () => show(lbI-1);
-  $('lbNext').onclick = () => show(lbI+1);
+  const items = [...gal.querySelectorAll('button')].filter(b => b.querySelector('img'));
+  const vis = () => items.filter(b => !b.classList.contains('hide'));
+  const lb = $('lb'), lbImg = $('lbImg'); let i0 = 0;
+  const show = i => { const v = vis(); i0 = (i + v.length) % v.length; const im = v[i0].querySelector('img'); lbImg.src = im.dataset.full || im.src; lbImg.alt = im.alt; lb.classList.add('on'); };
+  items.forEach(b => b.onclick = () => show(vis().indexOf(b)));
+  document.querySelectorAll('[data-f]').forEach(f => f.onclick = () => {
+    document.querySelectorAll('[data-f]').forEach(x => x.classList.toggle('on', x === f));
+    items.forEach(it => it.classList.toggle('hide', f.dataset.f !== 'all' && it.dataset.cat !== f.dataset.f));
+  });
+  $('lbPrev').onclick = () => show(i0-1);
+  $('lbNext').onclick = () => show(i0+1);
   $('lbClose').onclick = () => lb.classList.remove('on');
   lb.addEventListener('click', e => { if(e.target === lb) lb.classList.remove('on'); });
   document.addEventListener('keydown', e => {
     if(!lb.classList.contains('on')) return;
     if(e.key === 'Escape') lb.classList.remove('on');
-    if(e.key === 'ArrowRight') show(lbI+1);
-    if(e.key === 'ArrowLeft') show(lbI-1);
-  });
-  document.querySelectorAll('.filters button').forEach(f => f.onclick = () => {
-    document.querySelectorAll('.filters button').forEach(x => x.classList.toggle('on', x === f));
-    items.forEach(b => b.classList.toggle('hide', f.dataset.f !== 'all' && b.dataset.cat !== f.dataset.f));
+    if(e.key === 'ArrowRight') show(i0+1);
+    if(e.key === 'ArrowLeft') show(i0-1);
   });
 }
 
-/* ===== formularze zapytań - w próbce nic nie wysyłają ===== */
-document.querySelectorAll('form.ask-form').forEach(f => f.addEventListener('submit', e => {
+/* ===== formularz kontaktowy - wizualizacja ===== */
+document.querySelectorAll('form[data-demo]').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault();
-  f.style.display = 'none';
-  const ok = f.nextElementSibling; if(ok) ok.style.display = 'block';
+  f.innerHTML = '<div class="ok-msg" style="display:block"><div class="ico">✓</div><h3>Dziękujemy!</h3><p class="muted">W próbce nic nie zostało wysłane. Na prawdziwej stronie wiadomość trafi od razu na maila gospodarzy.</p></div>';
 }));

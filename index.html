@@ -8,148 +8,125 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Lexend:wght@300;400;500;600&family=Caveat:wght@600&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261130c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=20261130d">
 </head>
 <body data-base="" data-page="start">
-<div class="demo-bar"><span class="db-long"><b>Wizualizacja strony</b> przygotowana przez Dominik Mendrala Company dla agroturystyki Nad Jeziorem u Bodziów - to nie jest oficjalna strona obiektu. Ceny i wolne terminy są przykładowe, formularze niczego nie wysyłają.</span><span class="db-short"><b>Próbka strony</b> - ceny i terminy przykładowe</span></div>
+<div class="demo-bar"><span class="db-long"><b>Wizualizacja strony</b> przygotowana przez Dominik Mendrala Company dla agroturystyki Nad Jeziorem u Bodziów - to nie jest oficjalna strona obiektu. Ceny i wolne terminy są przykładowe, formularze niczego nie wysyłają.</span><span class="db-short"><b>Próbka strony</b> - to nie jest oficjalna strona obiektu, ceny i terminy przykładowe</span></div>
 <header>
   <div class="wrap nav">
     <a class="logo" href="./" aria-label="Nad Jeziorem u Bodziów - strona główna">
-      <span class="logo-mark"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="12" r="6" fill="#f4b223"/><path d="M3 20c3-2.4 6-2.4 9 0s6 2.4 9 0 4.6-2 6-.8M3 25c3-2.4 6-2.4 9 0s6 2.4 9 0 4.6-2 6-.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="logo-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M2 15c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5-.6M2 20c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.6 5-.6"/></svg></span>
       <span class="logo-txt">Nad Jeziorem u Bodziów<small>Agroturystyka · Zbiczno</small></span>
     </a>
-    <ul class="menu"><li><a href="domek/">Domek</a></li><li><a href="rezerwacja/">Wolne terminy</a></li><li><a href="cennik/">Cennik</a></li><li><a href="galeria/">Galeria</a></li><li><a href="gospodyni/" class="star">Gospodyni śpiewa</a></li><li><a href="okolica/">Okolica</a></li><li><a href="pytania/">Pytania</a></li><li><a href="kontakt/">Kontakt</a></li></ul>
+    <ul class="menu"><li><a href="domek/">Domek</a></li><li><a href="rezerwacja/" class="only-m">Wolne terminy</a></li><li><a href="cennik/">Cennik</a></li><li><a href="galeria/">Galeria</a></li><li><a href="gospodyni/" class="star">Gospodyni śpiewa</a></li><li><a href="okolica/">Okolica</a></li><li><a href="pytania/">Pytania</a></li><li><a href="kontakt/">Kontakt</a></li></ul>
+    <div class="nav-right"><a class="btn btn-rust" href="rezerwacja/">Wolne terminy</a></div>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false" onclick="const h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><span></span><span></span><span></span></button>
   </div>
 </header>
 <main>
-<section class="hero">
+<section class="hero" style="background-image:url('img/domek-nad-jeziorem-zbiczno.jpg')">
   <div class="wrap">
-    <div>
-      <span class="eyebrow">Agroturystyka u Bodziów</span>
-      <h1>Zielony domek nad jeziorem w Zbicznie, <em>w sercu Pojezierza Brodnickiego</em></h1>
-      <p class="lead">Drewniany domek z werandą przy jeziorach Sosno i Łąki, w otulinie Brodnickiego Parku Krajobrazowego. Cisza, las, ognisko - i gospodyni, która śpiewa.</p>
-      <div class="chips"><span>jeziora Sosno i Łąki</span><span>Brodnicki Park Krajobrazowy</span><span>ognisko z kociołkiem</span><span>10 km do Brodnicy</span></div>
-      <form class="search" id="searchForm" action="rezerwacja/" method="get">
-      <label>Przyjazd<input type="date" id="sIn" name="in" min="2027-04-01" max="2027-10-31" value="2027-07-12" required></label>
-      <label>Wyjazd<input type="date" id="sOut" name="out" min="2027-04-02" max="2027-11-01" value="2027-07-17" required></label>
-      <label>Goście
-        <select id="sGuests" name="g"><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option><option value="4" selected>4 osoby</option><option value="5">5 osób</option><option value="6">6 osób</option></select>
-      </label>
-      <button class="btn btn-sun" type="submit">Sprawdź wolny termin</button>
+    <span class="kicker" style="color:#f2bdd3">Zbiczno · Pojezierze Brodnickie</span>
+    <h1>Zielony domek nad jeziorem w Zbicznie</h1>
+    <p class="sub">Drewniany domek z werandą przy jeziorach Sosno i Łąki, w otulinie Brodnickiego Parku Krajobrazowego. Cisza, las, ognisko - i gospodyni, która śpiewa.</p>
+    <div class="chips"><span class="chip">Jeziora Sosno i Łąki</span><span class="chip">Ognisko z kociołkiem</span><span class="chip">10 km do Brodnicy</span><a class="chip" href="gospodyni/">♪ Gospodyni z półfinału The Voice Senior</a></div>
+    <form class="search" id="quickSearch" action="rezerwacja/" method="get">
+      <label>Przyjazd<input type="date" id="sIn" name="in" min="2027-04-01" max="2027-10-30" value="2027-07-12" required></label>
+      <label>Wyjazd<input type="date" id="sOut" name="out" min="2027-04-02" max="2027-10-31" value="2027-07-17" required></label>
+      <label>Goście<select id="sGuests" name="g"><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option><option value="4" selected>4 osoby</option><option value="5">5 osób</option><option value="6">6 osób</option></select></label>
+      <button class="btn btn-rust" type="submit">Sprawdź wolny termin</button>
     </form>
-    </div>
-    <div class="collage">
-      <img src="img/domek-nad-jeziorem-zbiczno.jpg" alt="Zielony drewniany domek z werandą w ogrodzie w Zbicznie" fetchpriority="high" width="1400" height="752">
-      <img src="img/weranda-z-fotelami.jpg" alt="Oszklona weranda domku z zielonymi fotelami i białymi zasłonami" loading="lazy" width="900" height="1125">
-      <img src="img/pomost-na-jeziorze.jpg" alt="Drewniany pomost na jeziorze w Zbicznie" loading="lazy" width="1107" height="830">
-      <a class="sticker" href="gospodyni/"><span class="n">♪ gospodyni śpiewa</span><b>półfinał The Voice Senior</b><small>poznaj Panią Ewę ›</small></a>
-    </div>
   </div>
+  <div class="photo-credit">zdjęcie z profilu obiektu na Facebooku</div>
 </section>
 <div class="facts"><div class="wrap">
-    <div class="fact"><strong>2 jeziora</strong><span>Sosno i Łąki tuż przy domku</span></div>
-    <div class="fact"><strong>10,6 km</strong><span>do zamku w Brodnicy, ok. 14 min autem</span></div>
-    <div class="fact"><strong>8,7</strong><span>ocena w Orłach Turystyki (24 oceny), laureat 2024 i 2025</span></div>
-    <div class="fact"><strong>0 zł</strong><span>prowizji przy rezerwacji na stronie</span></div>
-  </div></div>
+  <div class="fact"><b>2 jeziora</b><span>Sosno i Łąki tuż przy domku</span></div>
+  <div class="fact"><b>10,6 km</b><span>do zamku w Brodnicy, ok. 14 min autem</span></div>
+  <div class="fact"><b>8,7</b><span>w Orłach Turystyki (24 oceny), laureat 2024 i 2025</span></div>
+  <div class="fact"><b>0 zł</b><span>prowizji przy rezerwacji na stronie</span></div>
+</div></div>
 <section><div class="wrap">
-  <span class="eyebrow">Domek</span>
+  <span class="kicker">Nocleg nad jeziorem koło Brodnicy</span>
   <h2>Jak wygląda domek nad jeziorem?</h2>
   <p class="lead">To drewniany, zielony domek z oszkloną werandą i ogrodem, w którym stoją leżaki, a wieczorem pali się ognisko. Wynajmujesz cały domek - z kuchnią, sypialnią i werandą tylko dla siebie.</p>
-  <div class="house">
-    <div class="pics"><img src="img/domek-z-hortensjami.jpg" alt="Drewniany domek z werandą i białymi zasłonami, przed nim hortensje" loading="lazy" width="1000" height="713"><img src="img/kuchnia-w-domku.jpg" alt="Kuchnia z jadalnią w domku" loading="lazy" width="900" height="1125"><img src="img/sypialnia-w-domku.jpg" alt="Sypialnia z dwoma łóżkami w domku" loading="lazy" width="820" height="1025"></div>
-    <div class="body">
-      <span class="tag">cały domek dla Ciebie</span>
-      <h3>Zielony domek</h3>
-      <p class="muted">Weranda z fotelami, kuchnia z jadalnią, sypialnia i ogród z leżakami. Do jezior Sosno i Łąki jest kilka kroków, do lasu tyle samo.</p>
-      <ul class="ticks" style="grid-template-columns:1fr"><li>Weranda z fotelami i stołem</li><li>Kuchnia z jadalnią</li><li>Sypialnia z łóżkami</li><li>Ogród z leżakami</li><li>Miejsce na ognisko i kociołek</li></ul>
-      <div class="price-line">od <b>300 zł</b> / noc za cały domek</div>
-      <div class="row-btns"><a class="btn btn-line" href="domek/">Zobacz domek</a><a class="btn btn-sun" href="#kalendarz">Wolne terminy</a></div>
-    </div>
-  </div>
-</div></section>
-<section class="band-sand" id="kalendarz"><div class="wrap">
-  <span class="eyebrow">Rezerwacja bez prowizji</span>
-  <h2>Kiedy domek jest wolny?</h2>
-  <p class="lead">Kliknij dzień przyjazdu, a potem dzień wyjazdu. Pod każdą datą widać cenę tej nocy, a obok - cenę za cały pobyt.</p>
-  <div class="cal-box">
+  <div class="apt-detail" style="margin-top:34px">
+    <div class="strip"><div><img src="img/domek-z-hortensjami.jpg" alt="Drewniany domek z werandą i białymi zasłonami, przed nim hortensje" loading="lazy" width="1000" height="713"></div><div><img src="img/kuchnia-w-domku.jpg" alt="Kuchnia z jadalnią w domku" loading="lazy" width="900" height="1125"></div><div><img src="img/sypialnia-w-domku.jpg" alt="Sypialnia z dwoma łóżkami w domku" loading="lazy" width="820" height="1025"></div></div>
     <div>
-      <div class="cal-head"><button type="button" id="prev" aria-label="Poprzedni miesiąc">‹</button><strong>Sezon 2027 · Zielony domek</strong><button type="button" id="next" aria-label="Następny miesiąc">›</button></div>
-      <div class="months" id="months"></div>
-      <div class="legend"><span><i style="background:var(--sand)"></i>wolny</span><span><i style="background:#e2dccb"></i>zajęty</span><span><i style="background:var(--ink)"></i>Twój pobyt</span><span><b style="color:var(--coral-d)">cena</b> pod datą = noc droższa (weekend, wakacje, majówka)</span></div>
-      <p class="sync">↻ Kalendarz sam synchronizuje się z portalami rezerwacyjnymi (np. Booking.com): rezerwacja z portalu od razu blokuje termin tutaj, a rezerwacja ze strony blokuje go w portalu.</p>
+      <span class="kicker">cały domek dla Ciebie</span>
+      <h3 style="font-size:34px;margin-top:4px">Zielony domek</h3>
+      <table class="spec">
+      <tr><th>Dla kogo</th><td>do 5 osób <span class="todo">do potwierdzenia</span></td></tr>
+      <tr><th>Sypialnia</th><td>sypialnia z dwoma łóżkami <span class="todo">układ łóżek do potwierdzenia</span></td></tr>
+      <tr><th>Weranda</th><td>oszklona, z fotelami, stołem i białymi zasłonami</td></tr>
+      <tr><th>Kuchnia</th><td>kuchnia z jadalnią</td></tr>
+      <tr><th>Na zewnątrz</th><td>ogród z leżakami, miejsce na ognisko z kociołkiem</td></tr>
+      <tr><th>Jeziora</th><td>Sosno i Łąki - kilka kroków od domku</td></tr>
+    </table>
+      <div class="price-box"><div><span class="muted">od</span> <b>300 zł</b> <span class="muted">/ noc za cały domek</span></div><a class="btn btn-rust" href="domek/">Zobacz domek</a></div>
     </div>
-    <aside class="summary">
-      <h3>Twój pobyt</h3>
-      <div class="direct">Rezerwacja bezpośrednio u gospodarzy - bez prowizji portalu</div>
-      <div class="sum-row"><span>Domek</span><span id="sumCabin">-</span></div>
-      <div class="sum-row"><span>Przyjazd</span><span id="sumIn">-</span></div>
-      <div class="sum-row"><span>Wyjazd</span><span id="sumOut">-</span></div>
-      <div class="sum-row"><span>Liczba nocy</span><span id="sumNights">-</span></div>
-      <div class="sum-total"><span>Razem</span><b id="sumTotal">-</b></div>
-      <button class="btn btn-sun" id="bookBtn" disabled>Rezerwuj ten termin</button>
-      <a class="more" href="rezerwacja/">Wpisz daty i liczbę osób ›</a>
-      <p class="hint">Zameldowanie od 15:00, wymeldowanie do 11:00 (przykładowo). Rezerwację potwierdzamy mailem albo telefonicznie.</p>
-    </aside>
   </div>
 </div></section>
-<section class="band-ink"><div class="wrap singer">
-  <div class="vinyl"><div class="disc"></div><div class="cover"><img src="img/plyta-kolysanki-aniolki-i-duszki.jpg" alt="Płyta z kołysankami Aniołki i duszki weź dziś do poduszki w wykonaniu Ewy Bohdanowicz i Marka Folty" loading="lazy" width="460" height="460"></div></div>
-  <div>
-    <span class="eyebrow">Gospodyni, która śpiewa</span>
-    <h2>Kim jest gospodyni u Bodziów?</h2>
-    <p class="lead">Pani Ewa Bohdanowicz, gospodyni u Bodziów, śpiewa. W 2024 roku doszła do półfinału 5. edycji The Voice Senior w TVP2, w drużynie Maryli Rodowicz.</p>
-    <ul class="notes">
-      <li><i>♪</i><span>W przesłuchaniach w ciemno zaśpiewała „Jadą wozy kolorowe” - odwróciły się Maryla Rodowicz i Halina Frąckowiak.</span></li>
-      <li><i>♫</i><span>Nagrała z Markiem Foltą płytę z kołysankami „Aniołki i duszki weź dziś do poduszki”.</span></li>
-      <li><i>♪</i><span>Śpiewa też piosenkę o Zbicznie, z tekstem Marka Folty.</span></li>
-    </ul>
-    <div class="proposal"><b>Propozycja:</b> wieczór z piosenką przy ognisku dla gości - do ustalenia z Panią Ewą.</div>
-    <div class="row-btns" style="margin-top:22px"><a class="btn btn-sun" href="gospodyni/">Poznaj Panią Ewę</a><a class="btn btn-ghost" href="https://voicesenior.tvp.pl/74958250/ewa-bohdanowicz-jada-wozy-kolorowe" rel="noopener" target="_blank">Występ na stronie TVP</a></div>
-  </div>
+<section style="background:var(--paper)"><div class="wrap">
+  <span class="kicker">Na miejscu</span>
+  <h2>Co jest w cenie pobytu?</h2>
+  <p class="lead">Cały domek z werandą, kuchnią i ogrodem. Jeziora i las są kilka kroków od drzwi, a wieczorem czeka miejsce na ognisko.</p>
+  <div class="amen"><div class="am"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l3 9h9"/><path d="M8 13l-3 7M18 13l2 7M10 13l1 7"/></svg></div><div><h3>Oszklona weranda</h3><p>Z fotelami, stołem i białymi zasłonami - na śniadanie i wieczór przy każdej pogodzie.</p></div></div><div class="am"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/></svg></div><div><h3>Kuchnia z jadalnią</h3><p>Własna kuchnia w domku - gotujesz, kiedy chcesz.</p></div></div><div class="am"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg></div><div><h3>Ogród z leżakami</h3><p>Trawnik, brzozy i leżaki - dzieci mają gdzie biegać.</p></div></div><div class="am"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-7.5z"/><path d="M5 21l14-3M5 18l14 3"/></svg></div><div><h3>Ognisko i kociołek</h3><p>Miejsce na ognisko przy domku - na kociołek, placki i kiełbaski.</p></div></div><div class="am"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4.5 9-6 14-2l4-3v10l-4-3c-5 4-11 2.5-14-2z"/><circle cx="8" cy="11" r=".8" fill="currentColor"/></svg></div><div><h3>Jeziora Sosno i Łąki</h3><p>Kilka kroków od domku - na ryby, kąpiel i spacer.</p></div></div><div class="am"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 6 9h-3l4 6H5l4-6H6z"/><path d="M12 17v5"/></svg></div><div><h3>Las za domkiem</h3><p>Otulina Brodnickiego Parku Krajobrazowego - cisza i leśne drogi.</p></div></div></div>
 </div></section>
 <section><div class="wrap">
-  <span class="eyebrow">Co robić</span>
+  <span class="kicker">Nad wodą i przy ognisku</span>
   <h2>Co robić u Bodziów?</h2>
   <p class="lead">Najwięcej dzieje się nad wodą i przy ognisku: ryby, kąpiel, rower po leśnych drogach, a wieczorem kociołek nad żarem.</p>
-  <div class="activities">
-    <div><div class="ico">🎣</div><h3>Wędkowanie</h3><p>Jeziora Sosno i Łąki są tuż obok. Goście przyjeżdżają tu także na ryby.</p></div>
-    <div><div class="ico">🚲</div><h3>Rower i spacery</h3><p>Leśne drogi Brodnickiego Parku Krajobrazowego zaczynają się przy domku.</p></div>
-    <div><div class="ico">🏊</div><h3>Kąpiel w jeziorze</h3><p>Latem kąpiel w czystych jeziorach Pojezierza Brodnickiego.</p></div>
-    <div><div class="ico">🔥</div><h3>Ognisko z kociołkiem</h3><p>Wieczorem ognisko, kociołek i placki prosto z żaru.</p></div>
-  </div>
-  <div class="strip">
-    <figure><img src="img/ognisko-kociolek.jpg" alt="Gotowanie w kociołku na ognisku przy domku" loading="lazy" width="960" height="720"><figcaption>kociołek na ognisku</figcaption></figure>
-    <figure><img src="img/zachod-slonca-nad-jeziorem.jpg" alt="Zachód słońca nad jeziorem w Zbicznie" loading="lazy" width="720" height="960"><figcaption>zachód nad jeziorem</figcaption></figure>
-    <figure><img src="img/ogrod-z-lezakami.jpg" alt="Leżaki w ogrodzie wśród brzóz" loading="lazy" width="720" height="900"><figcaption>leżaki w ogrodzie</figcaption></figure>
-    <figure><img src="img/jezioro-przy-domku.jpg" alt="Jezioro z trzcinami i drzewem na brzegu" loading="lazy" width="747" height="748"><figcaption>jezioro przy domku</figcaption></figure>
+  <div class="seasons">
+    <div class="season" style="background-image:url('img/pomost-na-jeziorze.jpg')"><div class="cr">zdjęcie z profilu obiektu na Facebooku</div><div class="in"><h3>W dzień: jezioro, ryby i rower</h3><ul>
+      <li><b>kilka kroków</b> - jeziora Sosno i Łąki: kąpiel, pomost, wędkowanie</li>
+      <li><b>za domkiem</b> - leśne drogi Brodnickiego Parku Krajobrazowego</li>
+      <li><b>10,9 km</b> - jezioro Bachotek, ok. 16 min autem</li></ul></div></div>
+    <div class="season" style="background-image:url('img/ognisko-kociolek.jpg')"><div class="cr">zdjęcie z profilu obiektu na Facebooku</div><div class="in"><h3>Wieczorem: ognisko i kociołek</h3><ul>
+      <li><b>przy domku</b> - miejsce na ognisko z kociołkiem</li>
+      <li><b>z żaru</b> - placki, kiełbaski i danie z kociołka</li>
+      <li><b>propozycja</b> - wieczór z piosenką gospodyni</li></ul></div></div>
   </div>
 </div></section>
-<section class="band-sand"><div class="wrap">
-  <span class="eyebrow">Okolica</span>
-  <h2>Co zobaczyć w okolicy Zbiczna?</h2>
-  <p class="lead">Zbiczno leży na Pojezierzu Brodnickim, 10 km od Brodnicy. Przy domku masz jeziora i las, a w kwadrans dojedziesz do zamku krzyżackiego i starego miasta.</p>
-  <div class="attr-grid"><article class="attr"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Sosno_Lake_-_Brodnica_Landscape_Park_2.jpg/960px-Sosno_Lake_-_Brodnica_Landscape_Park_2.jpg" alt="Pomost na jeziorze Sosno w Brodnickim Parku Krajobrazowym" loading="lazy" width="960" height="640"><figcaption>fot. <a href="https://commons.wikimedia.org/wiki/File:Sosno_Lake_-_Brodnica_Landscape_Park_2.jpg" rel="nofollow noopener" target="_blank">Karol Karolus</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure><div class="attr-body"><span class="km">przy domku</span><h3>Jezioro Sosno</h3><p>Jedno z dwóch jezior, przy których stoi domek. Leży w Brodnickim Parku Krajobrazowym, otoczone lasem.</p></div></article><article class="attr"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Brodnica_Castle.jpg/960px-Brodnica_Castle.jpg" alt="Ceglana wieża zamku krzyżackiego w Brodnicy" loading="lazy" width="960" height="640"><figcaption>fot. <a href="https://commons.wikimedia.org/wiki/File:Brodnica_Castle.jpg" rel="nofollow noopener" target="_blank">Jakub Fischer</a>, <a href="https://commons.wikimedia.org/wiki/Commons:Public_domain" rel="nofollow noopener" target="_blank">Public domain</a></figcaption></figure><div class="attr-body"><span class="km">10,6 km · ok. 14 min autem</span><h3>Wieża zamku krzyżackiego w Brodnicy</h3><p>Ceglana wieża dawnego zamku krzyżackiego góruje nad Brodnicą. Obok park i stare miasto.</p></div></article><article class="attr"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Widok_z_wie%C5%BCy_widokowej_w_rezerwacie_Bagienna_Dolina_Drw%C4%99cy_na_po%C5%82udniowy_zach%C3%B3d_2017-08-13.jpg/960px-Widok_z_wie%C5%BCy_widokowej_w_rezerwacie_Bagienna_Dolina_Drw%C4%99cy_na_po%C5%82udniowy_zach%C3%B3d_2017-08-13.jpg" alt="Widok z wieży widokowej na rozlewiska w rezerwacie Bagienna Dolina Drwęcy" loading="lazy" width="960" height="329"><figcaption>fot. <a href="https://commons.wikimedia.org/wiki/File:Widok_z_wie%C5%BCy_widokowej_w_rezerwacie_Bagienna_Dolina_Drw%C4%99cy_na_po%C5%82udniowy_zach%C3%B3d_2017-08-13.jpg" rel="nofollow noopener" target="_blank">Hossader</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow noopener" target="_blank">CC0</a></figcaption></figure><div class="attr-body"><span class="km">16,8 km · ok. 31 min autem</span><h3>Rezerwat Bagienna Dolina Drwęcy</h3><p>Ścieżka przyrodnicza w dolinie Drwęcy z wieżą widokową nad rozlewiskami.</p></div></article></div>
-  <p style="margin-top:26px"><a class="btn btn-line" href="okolica/">Wszystkie atrakcje w okolicy</a></p>
+<section style="padding-top:0"><div class="wrap">
+  <div class="band">
+    <div><span class="kicker" style="color:#f2bdd3">Gospodyni, która śpiewa</span><h2>Pani Ewa - półfinał The Voice Senior</h2><p>Pani Ewa Bohdanowicz, gospodyni u Bodziów, śpiewa. W 2024 roku doszła do półfinału 5. edycji The Voice Senior w TVP2, w drużynie Maryli Rodowicz. Nagrała też płytę z kołysankami.</p><a class="btn btn-light" style="margin-top:18px" href="gospodyni/">Poznaj Panią Ewę</a></div>
+    <ul><li>Przesłuchania w ciemno: „Jadą wozy kolorowe”</li><li>Odwróciły się Maryla Rodowicz i Halina Frąckowiak</li><li>Płyta z kołysankami z Markiem Foltą</li><li>Propozycja: wieczór z piosenką przy ognisku</li></ul>
+  </div>
 </div></section>
 <section><div class="wrap">
-  <span class="eyebrow">Opinie gości</span>
+  <span class="kicker">Okolica</span>
+  <h2>Co zobaczyć w okolicy Zbiczna?</h2>
+  <p class="lead">Zbiczno leży na Pojezierzu Brodnickim, 10 km od Brodnicy. Przy domku masz jeziora i las, a w kwadrans dojedziesz do zamku krzyżackiego i starego miasta.</p>
+  <div class="attr-grid"><article class="attr"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Sosno_Lake_-_Brodnica_Landscape_Park_2.jpg/960px-Sosno_Lake_-_Brodnica_Landscape_Park_2.jpg" alt="Pomost na jeziorze Sosno w Brodnickim Parku Krajobrazowym" loading="lazy" width="960" height="640"><figcaption>fot. <a href="https://commons.wikimedia.org/wiki/File:Sosno_Lake_-_Brodnica_Landscape_Park_2.jpg" rel="nofollow noopener" target="_blank">Karol Karolus</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a></figcaption></figure>
+    <div class="attr-body"><div class="dist"><span>przy domku</span></div><h3>Jezioro Sosno</h3><p>Jedno z dwóch jezior, przy których stoi domek. Leży w Brodnickim Parku Krajobrazowym, otoczone lasem.</p></div></article><article class="attr"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Brodnica_Castle.jpg/960px-Brodnica_Castle.jpg" alt="Ceglana wieża zamku krzyżackiego w Brodnicy" loading="lazy" width="960" height="640"><figcaption>fot. <a href="https://commons.wikimedia.org/wiki/File:Brodnica_Castle.jpg" rel="nofollow noopener" target="_blank">Jakub Fischer</a>, <a href="https://commons.wikimedia.org/wiki/Commons:Public_domain" rel="nofollow noopener" target="_blank">Public domain</a></figcaption></figure>
+    <div class="attr-body"><div class="dist"><span>10,6 km autem</span><span>ok. 14 min</span></div><h3>Wieża zamku krzyżackiego w Brodnicy</h3><p>Ceglana wieża dawnego zamku krzyżackiego góruje nad Brodnicą. Obok park i stare miasto.</p></div></article><article class="attr"><figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Widok_z_wie%C5%BCy_widokowej_w_rezerwacie_Bagienna_Dolina_Drw%C4%99cy_na_po%C5%82udniowy_zach%C3%B3d_2017-08-13.jpg/960px-Widok_z_wie%C5%BCy_widokowej_w_rezerwacie_Bagienna_Dolina_Drw%C4%99cy_na_po%C5%82udniowy_zach%C3%B3d_2017-08-13.jpg" alt="Widok z wieży widokowej na rozlewiska w rezerwacie Bagienna Dolina Drwęcy" loading="lazy" width="960" height="329"><figcaption>fot. <a href="https://commons.wikimedia.org/wiki/File:Widok_z_wie%C5%BCy_widokowej_w_rezerwacie_Bagienna_Dolina_Drw%C4%99cy_na_po%C5%82udniowy_zach%C3%B3d_2017-08-13.jpg" rel="nofollow noopener" target="_blank">Hossader</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="nofollow noopener" target="_blank">CC0</a></figcaption></figure>
+    <div class="attr-body"><div class="dist"><span>16,8 km autem</span><span>ok. 31 min</span></div><h3>Rezerwat Bagienna Dolina Drwęcy</h3><p>Ścieżka przyrodnicza w dolinie Drwęcy z wieżą widokową nad rozlewiskami.</p></div></article></div>
+  <p style="margin-top:26px"><a class="btn btn-line" href="okolica/">Wszystkie atrakcje w okolicy</a></p>
+</div></section>
+<section style="background:var(--paper)"><div class="wrap">
+  <span class="kicker">Opinie gości</span>
   <h2>Co mówią goście?</h2>
-  <p class="lead">Goście najczęściej chwalą ciszę i spokój, malownicze miejsce i ciepłych, życzliwych gospodarzy. Oceny pochodzą z profili obiektu - na stronie podepniemy je z linkiem do źródła.</p>
-  <div class="scores">
-    <div class="score"><strong>94%</strong><span>poleca na Facebooku (13 opinii)</span><a href="https://www.facebook.com/ubodziow/" rel="noopener" target="_blank">Zobacz na Facebooku ›</a></div>
-    <div class="score"><strong>8,7</strong><span>w Orłach Turystyki (24 oceny), laureat 2024 i 2025</span><a href="https://www.orlyturystyki.pl/profile-525100-nad-jeziorem-u-bodziow" rel="noopener" target="_blank">Zobacz profil ›</a></div>
-    <div class="score"><strong>4,1</strong><span>w Mapach Google (15 opinii)</span><a href="https://www.google.com/maps/place/Nad+jeziorem+u+Bodzi%C3%B3w/@53.3337686,19.3591633,17z" rel="noopener" target="_blank">Zobacz w Mapach ›</a></div>
+  <div class="apt-detail" style="margin-top:24px">
+    <div class="solo"><img src="img/goscie-u-bodziow.jpg" alt="Goście na schodach domku u Bodziów" loading="lazy" width="1200" height="800"></div>
+    <div>
+      <p class="lead" style="margin-top:0">Goście najczęściej chwalą ciszę i spokój, malownicze miejsce i ciepłych, życzliwych gospodarzy. Oceny pochodzą z profili obiektu - na stronie podepniemy je z linkiem do źródła.</p>
+      <div class="scores">
+        <div class="score"><b>94%</b><span>poleca na Facebooku (13 opinii)</span><a href="https://www.facebook.com/ubodziow/" rel="noopener" target="_blank">Facebook ›</a></div>
+        <div class="score"><b>8,7</b><span>w Orłach Turystyki (24 oceny)</span><a href="https://www.orlyturystyki.pl/profile-525100-nad-jeziorem-u-bodziow" rel="noopener" target="_blank">Orły Turystyki ›</a></div>
+        <div class="score"><b>4,1</b><span>w Mapach Google (15 opinii)</span><a href="https://www.google.com/maps/place/Nad+jeziorem+u+Bodzi%C3%B3w/@53.3337686,19.3591633,17z" rel="noopener" target="_blank">Mapy Google ›</a></div>
+      </div>
+      <div class="praise"><span>cisza i spokój</span><span>piękne, malownicze miejsce</span><span>cudowni, ciepli gospodarze</span><span>chcemy tu wrócić</span></div>
+    </div>
   </div>
-  <div class="praise"><span>cisza i spokój</span><span>piękne, malownicze miejsce</span><span>cudowni, ciepli gospodarze</span><span>chcemy tu wrócić</span></div>
-  <h2 style="margin-top:56px">Najczęstsze pytania</h2>
-  <details><summary>Gdzie dokładnie stoi domek?</summary><p>W Zbicznie (gmina Zbiczno, powiat brodnicki), przy jeziorach Sosno i Łąki, w otulinie Brodnickiego Parku Krajobrazowego. Do Brodnicy jest 10,6 km.</p></details>
+</div></section>
+<section><div class="wrap">
+  <span class="kicker">Przed rezerwacją</span>
+  <h2>Najczęstsze pytania</h2>
+  <details open><summary>Gdzie dokładnie stoi domek?</summary><p>W Zbicznie (gmina Zbiczno, powiat brodnicki), przy jeziorach Sosno i Łąki, w otulinie Brodnickiego Parku Krajobrazowego. Do Brodnicy jest 10,6 km.</p></details>
   <details><summary>Czy przy domku można rozpalić ognisko?</summary><p>Tak, przy domku jest miejsce na ognisko i kociołek. Wieczorem można tu gotować i piec placki.</p></details>
   <details><summary>Czy gospodyni zaśpiewa dla gości?</summary><p>Pani Ewa śpiewa - doszła do półfinału The Voice Senior. Wieczór z piosenką przy ognisku to nasza propozycja do ustalenia z gospodynią.</p></details>
-  <p style="margin-top:18px"><a class="btn btn-line" href="pytania/">Wszystkie pytania i zasady pobytu</a></p>
-  <div class="cta-band"><div><h3>Sprawdź wolny termin</h3><p>Wybierz daty w kalendarzu, zobacz cenę za cały pobyt i zarezerwuj bez prowizji.</p></div><a class="btn btn-sun" href="#kalendarz">Otwórz kalendarz</a></div>
+  <p style="margin-top:26px"><a class="btn btn-line" href="pytania/">Wszystkie pytania i zasady pobytu</a></p>
 </div></section>
 </main>
 <footer>
@@ -157,50 +134,21 @@
     <div class="foot">
       <div>
         <h4>Nad Jeziorem u Bodziów</h4>
-        <p>Agroturystyka w Zbicznie, w otulinie Brodnickiego Parku Krajobrazowego, przy jeziorach Sosno i Łąki.<br>Zbiczno 36A, 87-305 Zbiczno<br>tel. <a href="tel:+48501502740">501 502 740</a></p>
+        <p>Zbiczno 36A, 87-305 Zbiczno<br>Zielony domek przy jeziorach Sosno i Łąki, w otulinie Brodnickiego Parku Krajobrazowego<br>tel. <a href="tel:+48501502740">501 502 740</a> · <a href="https://www.facebook.com/ubodziow/" rel="noopener" target="_blank">Facebook</a></p>
       </div>
       <div>
         <h4>Na stronie</h4>
-        <p><a href="domek/">Domek</a><br><a href="rezerwacja/">Wolne terminy</a><br><a href="cennik/">Cennik</a><br><a href="galeria/">Galeria</a><br><a href="gospodyni/">Gospodyni śpiewa</a><br><a href="okolica/">Okolica</a></p>
+        <p><a href="domek/">Domek</a><br><a href="rezerwacja/">Wolne terminy</a><br><a href="cennik/">Cennik</a><br><a href="galeria/">Galeria</a><br><a href="gospodyni/">Gospodyni śpiewa</a></p>
       </div>
       <div>
         <h4>Informacje</h4>
-        <p><a href="pytania/">Zasady pobytu</a><br><a href="kontakt/">Kontakt i dojazd</a><br><a href="#">Regulamin</a><br><a href="#">Polityka prywatności</a><br><a href="https://www.facebook.com/ubodziow/" rel="noopener" target="_blank">Facebook</a></p>
+        <p><a href="okolica/">Okolica i atrakcje</a><br><a href="pytania/">Pytania i zasady pobytu</a><br><a href="kontakt/">Kontakt i dojazd</a><br><a href="#">Regulamin</a><br><a href="#">Polityka prywatności</a></p>
       </div>
     </div>
-    <div class="copy"><span>© 2027 Nad Jeziorem u Bodziów · zdjęcia domku: profil obiektu, zdjęcia okolicy: Wikimedia Commons (autorzy przy zdjęciach)</span><span>Strona: <a href="https://dmcompany.com.pl">Dominik Mendrala Company</a></span></div>
+    <div class="copy"><span>© 2027 Nad Jeziorem u Bodziów, Zbiczno · zdjęcia domku: profil obiektu, zdjęcia okolicy: Wikimedia Commons</span><span>Strona: <a href="https://dmcompany.com.pl">Dominik Mendrala Company</a></span></div>
   </div>
 </footer>
-<a class="btn btn-sun mobile-cta" href="rezerwacja/">Sprawdź wolne terminy</a>
-<div class="modal" id="modal" role="dialog" aria-label="Rezerwacja">
-  <div class="modal-box">
-    <button class="x" id="mClose" aria-label="Zamknij">×</button>
-    <div id="mForm">
-      <h3>Rezerwacja domku</h3>
-      <div class="mini" id="mSummary"></div>
-      <form id="bookForm">
-        <label class="f">Imię i nazwisko<input required autocomplete="name" placeholder="Jan Kowalski"></label>
-        <label class="f">E-mail<input type="email" required autocomplete="email" placeholder="jan.kowalski@example.com"></label>
-        <label class="f">Telefon<input type="tel" required autocomplete="tel" placeholder="500 000 000"></label>
-        <div class="f">Dodatkowo (zaznacz, jeśli chcesz)
-          <div class="extras-pick">
-            <label><input type="checkbox"> Wieczór z piosenką przy ognisku <span class="ph">(propozycja - do ustalenia z gospodynią)</span></label>
-            <label><input type="checkbox"> Przyjeżdżamy z psem</label>
-          </div>
-        </div>
-        <label class="f">Uwagi (np. godzina przyjazdu, wędkowanie)<textarea rows="3"></textarea></label>
-        <label class="chk"><input type="checkbox" required> Zapoznałem się z regulaminem i polityką prywatności. Dane z formularza służą tylko do obsługi rezerwacji.</label>
-        <button class="btn btn-sun" style="width:100%;margin-top:16px" type="submit">Wyślij rezerwację</button>
-      </form>
-    </div>
-    <div class="ok-msg" id="mOk">
-      <div class="ico">✓</div>
-      <h3>Dziękujemy!</h3>
-      <p class="muted" style="margin-top:8px">Na prawdziwej stronie gość dostaje tu potwierdzenie, a gospodarze od razu maila z rezerwacją. W próbce nic nie zostało wysłane.</p>
-    </div>
-  </div>
-</div>
-
-<script src="assets/app.js?v=20261130c"></script>
+<a class="btn btn-rust mobile-cta" href="rezerwacja/">Sprawdź wolne terminy</a>
+<script src="assets/app.js?v=20261130d"></script>
 </body>
 </html>
