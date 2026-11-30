@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolne terminy w domku nad jeziorem w Zbicznie - rezerwacja i cena</title>
+<meta name="description" content="Sprawdź wolne terminy w zielonym domku nad jeziorem w Zbicznie: wybierz daty i liczbę osób, zobacz cenę za cały pobyt i wyślij rezerwację bez prowizji portalu.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Lexend:wght@300;400;500;600&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=20261130b">
+</head>
+<body data-base="../" data-page="rezerwacja">
+<div class="demo-bar"><span class="db-long"><b>Wizualizacja strony</b> przygotowana przez Dominik Mendrala Company dla agroturystyki Nad Jeziorem u Bodziów - to nie jest oficjalna strona obiektu. Ceny i wolne terminy są przykładowe, formularze niczego nie wysyłają.</span><span class="db-short"><b>Próbka strony</b> - ceny i terminy przykładowe</span></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="../" aria-label="Nad Jeziorem u Bodziów - strona główna">
+      <span class="logo-mark"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="12" r="6" fill="#f4b223"/><path d="M3 20c3-2.4 6-2.4 9 0s6 2.4 9 0 4.6-2 6-.8M3 25c3-2.4 6-2.4 9 0s6 2.4 9 0 4.6-2 6-.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="logo-txt">Nad Jeziorem u Bodziów<small>Agroturystyka · Zbiczno</small></span>
+    </a>
+    <ul class="menu"><li><a href="../domek/">Domek</a></li><li><a href="../rezerwacja/" class="on" aria-current="page">Wolne terminy</a></li><li><a href="../cennik/">Cennik</a></li><li><a href="../galeria/">Galeria</a></li><li><a href="../gospodyni/" class="star">Gospodyni śpiewa</a></li><li><a href="../okolica/">Okolica</a></li><li><a href="../pytania/">Pytania</a></li><li><a href="../kontakt/">Kontakt</a></li></ul>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" onclick="const h=this.closest('header');h.classList.toggle('open');this.setAttribute('aria-expanded',h.classList.contains('open'))"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<section class="page-hero">
+  <div class="wrap">
+    <div><div class="crumbs"><a href="../">Strona główna</a> › Wolne terminy</div><h1>Czy domek jest wolny w Twoim terminie?</h1><p>Wpisz daty i liczbę osób. Zobaczysz, czy domek jest wolny i ile kosztuje cały pobyt, a rezerwację wyślesz prosto do gospodarzy - bez prowizji portalu.</p></div>
+    <img src="../img/weranda-z-widokiem-na-ogrod.jpg" alt="Weranda domku z widokiem na ogród" fetchpriority="high" width="780" height="975">
+  </div>
+</section>
+<section id="szukaj" style="padding-top:44px"><div class="wrap">
+  <div class="steps"><span><b>1</b>Termin i goście</span><span><b>2</b>Cena za pobyt</span><span><b>3</b>Rezerwacja</span></div>
+  <form class="search inline" id="searchForm" action="" method="get">
+      <label>Przyjazd<input type="date" id="sIn" name="in" min="2027-04-01" max="2027-10-31" value="2027-07-12" required></label>
+      <label>Wyjazd<input type="date" id="sOut" name="out" min="2027-04-02" max="2027-11-01" value="2027-07-17" required></label>
+      <label>Goście
+        <select id="sGuests" name="g"><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option><option value="4" selected>4 osoby</option><option value="5">5 osób</option><option value="6">6 osób</option></select>
+      </label>
+      <button class="btn btn-sun" type="submit">Sprawdź wolny termin</button>
+    </form>
+  <h2 class="results-head" id="resultsHead"></h2>
+  <div class="results" id="results"></div>
+</div></section>
+<section id="kalendarz" class="band-sand"><div class="wrap">
+  <h2>Kalendarz wolnych dni</h2>
+  <p class="lead">Kliknij dzień przyjazdu, a potem dzień wyjazdu. Pod każdą datą widać cenę tej nocy, a obok - cenę za cały pobyt.</p>
+  <div class="cal-box">
+    <div>
+      <div class="cal-head"><button type="button" id="prev" aria-label="Poprzedni miesiąc">‹</button><strong>Sezon 2027 · Zielony domek</strong><button type="button" id="next" aria-label="Następny miesiąc">›</button></div>
+      <div class="months" id="months"></div>
+      <div class="legend"><span><i style="background:var(--sand)"></i>wolny</span><span><i style="background:#e2dccb"></i>zajęty</span><span><i style="background:var(--ink)"></i>Twój pobyt</span><span><b style="color:var(--coral-d)">cena</b> pod datą = noc droższa (weekend, wakacje, majówka)</span></div>
+      <p class="sync">↻ Kalendarz sam synchronizuje się z portalami rezerwacyjnymi (np. Booking.com): rezerwacja z portalu od razu blokuje termin tutaj, a rezerwacja ze strony blokuje go w portalu.</p>
+    </div>
+    <aside class="summary">
+      <h3>Twój pobyt</h3>
+      <div class="direct">Rezerwacja bezpośrednio u gospodarzy - bez prowizji portalu</div>
+      <div class="sum-row"><span>Domek</span><span id="sumCabin">-</span></div>
+      <div class="sum-row"><span>Przyjazd</span><span id="sumIn">-</span></div>
+      <div class="sum-row"><span>Wyjazd</span><span id="sumOut">-</span></div>
+      <div class="sum-row"><span>Liczba nocy</span><span id="sumNights">-</span></div>
+      <div class="sum-total"><span>Razem</span><b id="sumTotal">-</b></div>
+      <button class="btn btn-sun" id="bookBtn" disabled>Rezerwuj ten termin</button>
+      
+      <p class="hint">Zameldowanie od 15:00, wymeldowanie do 11:00 (przykładowo). Rezerwację potwierdzamy mailem albo telefonicznie.</p>
+    </aside>
+  </div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>Nad Jeziorem u Bodziów</h4>
+        <p>Agroturystyka w Zbicznie, w otulinie Brodnickiego Parku Krajobrazowego, przy jeziorach Sosno i Łąki.<br>Zbiczno 36A, 87-305 Zbiczno<br>tel. <a href="tel:+48501502740">501 502 740</a></p>
+      </div>
+      <div>
+        <h4>Na stronie</h4>
+        <p><a href="../domek/">Domek</a><br><a href="../rezerwacja/">Wolne terminy</a><br><a href="../cennik/">Cennik</a><br><a href="../galeria/">Galeria</a><br><a href="../gospodyni/">Gospodyni śpiewa</a><br><a href="../okolica/">Okolica</a></p>
+      </div>
+      <div>
+        <h4>Informacje</h4>
+        <p><a href="../pytania/">Zasady pobytu</a><br><a href="../kontakt/">Kontakt i dojazd</a><br><a href="#">Regulamin</a><br><a href="#">Polityka prywatności</a><br><a href="https://www.facebook.com/ubodziow/" rel="noopener" target="_blank">Facebook</a></p>
+      </div>
+    </div>
+    <div class="copy"><span>© 2027 Nad Jeziorem u Bodziów · zdjęcia domku: profil obiektu, zdjęcia okolicy: Wikimedia Commons (autorzy przy zdjęciach)</span><span>Strona: <a href="https://dmcompany.com.pl">Dominik Mendrala Company</a></span></div>
+  </div>
+</footer>
+<a class="btn btn-sun mobile-cta" href="../rezerwacja/">Sprawdź wolne terminy</a>
+<div class="modal" id="modal" role="dialog" aria-label="Rezerwacja">
+  <div class="modal-box">
+    <button class="x" id="mClose" aria-label="Zamknij">×</button>
+    <div id="mForm">
+      <h3>Rezerwacja domku</h3>
+      <div class="mini" id="mSummary"></div>
+      <form id="bookForm">
+        <label class="f">Imię i nazwisko<input required autocomplete="name" placeholder="Jan Kowalski"></label>
+        <label class="f">E-mail<input type="email" required autocomplete="email" placeholder="jan.kowalski@example.com"></label>
+        <label class="f">Telefon<input type="tel" required autocomplete="tel" placeholder="500 000 000"></label>
+        <div class="f">Dodatkowo (zaznacz, jeśli chcesz)
+          <div class="extras-pick">
+            <label><input type="checkbox"> Wieczór z piosenką przy ognisku <span class="ph">(propozycja - do ustalenia z gospodynią)</span></label>
+            <label><input type="checkbox"> Przyjeżdżamy z psem</label>
+          </div>
+        </div>
+        <label class="f">Uwagi (np. godzina przyjazdu, wędkowanie)<textarea rows="3"></textarea></label>
+        <label class="chk"><input type="checkbox" required> Zapoznałem się z regulaminem i polityką prywatności. Dane z formularza służą tylko do obsługi rezerwacji.</label>
+        <button class="btn btn-sun" style="width:100%;margin-top:16px" type="submit">Wyślij rezerwację</button>
+      </form>
+    </div>
+    <div class="ok-msg" id="mOk">
+      <div class="ico">✓</div>
+      <h3>Dziękujemy!</h3>
+      <p class="muted" style="margin-top:8px">Na prawdziwej stronie gość dostaje tu potwierdzenie, a gospodarze od razu maila z rezerwacją. W próbce nic nie zostało wysłane.</p>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/app.js?v=20261130b"></script>
+</body>
+</html>
