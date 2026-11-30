@@ -193,6 +193,17 @@ if(gal){
   });
 }
 
+/* ===== nagrania YouTube: odtwarzacz dopiero po kliknięciu (youtube-nocookie) ===== */
+document.querySelectorAll('.yt[data-yt]').forEach(b => b.addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0';
+  f.title = b.getAttribute('aria-label') || 'Nagranie';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  const d = document.createElement('div'); d.className = b.className; d.appendChild(f);
+  b.replaceWith(d);
+}));
+
 /* ===== formularz kontaktowy - wizualizacja ===== */
 document.querySelectorAll('form[data-demo]').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault();
