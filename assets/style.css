@@ -73,7 +73,7 @@ header{background:var(--paper);border-bottom:1px solid var(--line);position:stic
 .fact b{display:block;font-family:var(--head);font-size:34px;color:var(--rust);line-height:1}
 .fact span{font-size:16px;color:var(--muted);font-weight:600}
 
-/* apartamenty - karty */
+/* karty noclegu */
 .apt-pair{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:34px}
 .apt{background:var(--paper);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
 .apt .pic{position:relative;aspect-ratio:16/10;background:var(--sand-2)}
@@ -135,7 +135,7 @@ header{background:var(--paper);border-bottom:1px solid var(--line);position:stic
 .crumbs{font-size:15px;margin-bottom:12px;color:#e9dfd3}
 .crumbs a{color:#fff}
 
-/* apartament - szczegóły */
+/* nocleg - szczegóły */
 .apt-detail{display:grid;grid-template-columns:1.25fr 1fr;gap:34px;align-items:start;margin-top:10px}
 .apt-detail + .apt-detail{margin-top:70px;padding-top:60px;border-top:2px solid var(--line)}
 .strip{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:440px}
